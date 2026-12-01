@@ -14,7 +14,9 @@ Then run `/mcp`, pick `chief`, and sign in with your Chief account.
 |---|---|
 | `.mcp.json` | Adds the hosted server, `https://mcp.chief.bot/mcp`, signed in with your Chief account. |
 | `skills/chief-captures/SKILL.md` | When to read a capture, wait for one, or follow it live, and whose words count as requests. Claude Code loads it only when a capture comes up. |
-| `monitors/monitors.json` | Once the skill has been used in a session, runs `chief captures wait --notify` for the rest of it, so each recording you finish starts a turn there. It needs the `chief` CLI, which Chief Companion installs from Settings › Coding Agents, or Homebrew does (`brew install --cask Storytell-ai/tap/chief`); without it, or signed out, it does nothing. |
+| `monitors/monitors.json` | Runs `chief captures wait --notify --key $PPID` for the session's life, so each recording you finish starts a turn in the session you last worked in. |
+| `hooks/hooks.json` | Reports each prompt and file edit with `chief captures listening --key $PPID`, so the CLI can tell sessions apart and wake only the most recently used one that's still running. |
+| `scripts/chief` | Runs the `chief` the monitor and hooks use: the one on your PATH if it's new enough, else Chief Companion's own copy. Without one, or signed out, the plugin still connects the server and the skill, and nothing wakes a session. |
 
 The server's own prompts show up as commands too: `/mcp__plugin_chief_chief__latest_capture` and
 `/mcp__plugin_chief_chief__follow_capture`.
@@ -30,8 +32,12 @@ For whoever changes it:
   through network failures and exits only for a rejected sign-in.
 - The monitor prints a pointer, never a capture's words: the session reads the capture through the MCP server, where
   its rules about whose words count travel with it.
-- It starts on the skill's first use, not with every session, so only a session where captures came up wakes
-  for one.
+- Every session runs the monitor, and `--key` picks the one that prints: the most recently prompted or edited
+  session that's still running. So one finished recording wakes one session, not every open one.
+- `$PPID` is the Claude process for the monitor and the hooks alike. It's written without braces: Claude Code
+  substitutes `${…}` in a monitor's command itself.
+- `scripts/chief` takes the first `chief` whose `--help` lists `--key`, so a Companion user needs nothing on their
+  PATH, and an older Homebrew `chief` is passed over rather than waking every session.
 - `plugin.json` has no `version`, so each commit is one to update to. A version there would hold everyone on
   their copy until it's changed.
 

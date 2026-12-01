@@ -1,8 +1,7 @@
 [
   {
     "name": "chief-captures",
-    "description": "Chief captures you finish recording",
-    "when": "on-skill-invoke:chief-captures",
-    "command": "if chief captures wait --help 2>/dev/null | grep -q -e --notify; then chief captures wait --notify --all-projects 2>/dev/null; fi; exec sleep 2147483647"
+    "description": "Chief captures handed to this session",
+    "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/chief\" captures wait --notify --all-projects --key $PPID 2>/dev/null; exec sleep 2147483647"
   }
 ]
