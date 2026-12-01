@@ -1,0 +1,7 @@
+[
+  {
+    "name": "chief-captures",
+    "description": "Chief captures handed to this session",
+    "command": "\"${CLAUDE_PLUGIN_ROOT}/scripts/chief\" captures wait --notify --all-projects --key $PPID 2>/dev/null; exec sleep 2147483647"
+  }
+]

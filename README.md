@@ -20,6 +20,8 @@ Connect to the hosted server at `https://mcp.chief.bot/mcp`, or run the binary y
 - **Skills** — Create, list, get, update, and delete skills and personas; enable or disable them for the caller.
 - **Memories** — Create, list, get, update, and delete project memories.
 - **Projects** — List, create, and update projects; list members; create and revoke invitations. These tools need only the API key, not a project ID.
+- **Captures**: List the captures you recorded with Chief Companion, read one as a timeline with its screenshots (the latest one by default), and look at a single screenshot. With a default project, "latest" and the list stay in that project unless you ask for another or for all of them; without one they cover every project. While you record, wait for what is added: until recording stops, which is when who said what has settled, or live as you talk. Captures are only ever your own: a teammate's capture in a shared project isn't listed or readable. These tools need only the API key, not a project ID. In Claude Code, the [plugin](integrations/claude-code/README.md) also wakes the session when you finish recording.
+- **Links**: Open a chief.bot link to a capture or a live session. This tool needs only the API key, not a project ID.
 
 ## Remote MCP Server
 
@@ -35,15 +37,33 @@ Open Settings › Connectors › Add custom connector and enter `https://mcp.chi
 
 ### Claude Code
 
+Install the Chief plugin. It connects the hosted server and adds what Claude Code needs to work with your captures: a skill for reading and following them, and, with the `chief` CLI installed, a wake-up each time you finish recording.
+
+```bash
+claude plugin marketplace add Storytell-ai/chief-mcp
+claude plugin install chief@chief
+```
+
+Then run `/mcp` in Claude Code, select `chief`, and authenticate. What the plugin holds and how to turn it off is in [integrations/claude-code](integrations/claude-code/README.md).
+
+To add the server alone, without the plugin:
+
 ```bash
 claude mcp add --transport http chief https://mcp.chief.bot/mcp
 ```
 
-Then run `/mcp` in Claude Code, select `chief`, and authenticate.
+Use one or the other: with both, Claude Code lists every tool twice.
+
+### Prompts
+
+The server offers two prompts, which clients show as commands (in Claude Code, `/mcp__chief__latest_capture` and `/mcp__chief__follow_capture`, or `/mcp__plugin_chief_chief__…` through the plugin):
+
+- **latest_capture**: read what you recorded most recently in Chief Companion.
+- **follow_capture**: wait while you record, then act on what you asked for once you stop. Takes an optional `capture_id`.
 
 ### With a Personal Access Token
 
-Scripts and clients that can't sign in through a browser send a Chief Personal Access Token with every request instead. Token requests have no default project, so project-scoped tools also need an `X-Project-Id` header. The Projects tools work with the token alone.
+Scripts and clients that can't sign in through a browser send a Chief Personal Access Token with every request instead. Token requests have no default project, so project-scoped tools also need an `X-Project-Id` header. The Projects, Captures and Links tools work with the token alone.
 
 #### Claude Code
 

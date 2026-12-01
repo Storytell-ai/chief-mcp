@@ -1,0 +1,11 @@
+{
+  "name": "chief",
+  "description": "Connects Chief and teaches Claude Code to read and follow what you record with Chief Companion",
+  "author": {
+    "name": "Chief"
+  },
+  "homepage": "https://github.com/Storytell-ai/chief-mcp/tree/main/integrations/claude-code",
+  "repository": "https://github.com/Storytell-ai/chief-mcp",
+  "privacyPolicyUrl": "https://chief.bot/privacy",
+  "license": "Apache-2.0"
+}

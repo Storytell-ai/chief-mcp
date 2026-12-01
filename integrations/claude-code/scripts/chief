@@ -1,0 +1,11 @@
+#!/bin/sh
+# Runs the first chief new enough for the plugin: the one on PATH, else Chief
+# Companion's, through the link it puts in ~/.local/bin (a folder macOS leaves off
+# PATH) or inside the app when nothing was linked. Older ones, an early Homebrew
+# chief, lack --key and would wake every session, so they're passed over.
+for c in chief "$HOME/.local/bin/chief" "/Applications/Chief Companion.app/Contents/Helpers/chief" "$HOME/Applications/Chief Companion.app/Contents/Helpers/chief"; do
+	if "$c" captures wait --help 2>/dev/null | grep -q -e --key; then
+		exec "$c" "$@"
+	fi
+done
+exit 127
