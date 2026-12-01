@@ -1,0 +1,14 @@
+{
+  "name": "chief",
+  "description": "Chief's plugin for Claude Code",
+  "owner": {
+    "name": "Chief"
+  },
+  "plugins": [
+    {
+      "name": "chief",
+      "source": "./integrations/claude-code",
+      "description": "Connects Chief and teaches Claude Code to read and follow what you record with Chief Companion"
+    }
+  ]
+}

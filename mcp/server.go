@@ -45,13 +45,15 @@ type toolServer struct {
 // answer is images or text written for the model.
 func newServer(c *chief.Client, access toolAccess) *toolServer {
 	s := &toolServer{
-		mcp:    mcpsdk.NewServer(&mcpsdk.Implementation{Name: "chief-mcp", Version: buildVersion()}, nil),
+		mcp: mcpsdk.NewServer(&mcpsdk.Implementation{Name: "chief-mcp", Version: buildVersion()},
+			&mcpsdk.ServerOptions{Instructions: serverInstructions}),
 		client: c,
 		access: access,
 	}
 	for _, register := range toolGroups {
 		register(s)
 	}
+	registerPrompts(s)
 	return s
 }
 
